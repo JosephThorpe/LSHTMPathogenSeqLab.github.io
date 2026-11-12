@@ -1,6 +1,6 @@
 ---
 layout: people
-alumni: false
+alumni: true
 pid: gngwana
 forname: Gabrielle
 surname: Ngwana-Joseph
