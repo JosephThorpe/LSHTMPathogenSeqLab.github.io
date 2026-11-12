@@ -327,7 +327,8 @@ title: Home
   /* ---------- Latest news ---------- */
   .hp-news {
     padding: clamp(56px, 9vw, 112px) 0;
-    background: var(--soft);
+    background: var(--ink-deep);
+    color: #fff;
   }
   .hp-news-head {
     display: flex;
@@ -335,7 +336,6 @@ title: Home
     align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 28px;
     padding-bottom: 14px;
     border-bottom: 3px solid var(--green);
   }
@@ -349,79 +349,80 @@ title: Home
   }
   .hp-more:hover { color: var(--green-dark); }
   .hp-more svg { width: 18px; height: 18px; }
+  .hp-news .hp-more { color: #fff; }
+  .hp-news .hp-more:hover { color: var(--green); }
 
-  .hp-news-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+  .hp-news-list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  .hp-news-list li { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
   .hp-story {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: #fff;
-    color: var(--ink);
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 6px 32px;
+    padding: 26px 0;
+    color: #fff;
     text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   }
-  .hp-story:hover {
-    border-color: var(--green);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
-    transform: translateY(-3px);
+  .hp-story time {
+    padding-top: 5px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: var(--green);
   }
-  .hp-story-img {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #000;
-  }
-  .hp .hp-story-img img {
-    position: absolute;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none;
-    margin: 0;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-  .hp-story:hover .hp-story-img img { transform: scale(1.04); }
-  .hp-story-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px 20px 20px;
-  }
-  .hp-story time { font-size: 0.9rem; color: var(--muted); }
+  .hp-story-body { display: block; }
   .hp-story h3 {
-    margin: 0;
+    margin: 0 0 6px;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
     line-height: 1.3;
+    color: #fff;
+    transition: color 0.15s;
   }
+  .hp-story:hover h3 { color: var(--green); }
   .hp-story p {
+    max-width: 46rem;
     margin: 0;
-    color: var(--muted);
+    color: #c9ccca;
     line-height: 1.55;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  }
+
+  /* ---------- Where we sit ---------- */
+  .hp-school {
+    padding: clamp(56px, 9vw, 112px) 0;
+    background: #fff;
+  }
+  .hp-school-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(24px, 6vw, 80px);
+    align-items: start;
+  }
+  .hp-school p {
+    max-width: 40rem;
+    margin: 0 0 1.1em;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #3d3c3c;
+  }
+  .hp-school-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+  }
+  .hp-school-links .hp-more {
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 2px;
   }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
     .hp-about-grid { grid-template-columns: 1fr; }
     .hp-themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .hp-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hp-news-grid li:nth-child(3) { display: none; }
+    .hp-school-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 1080px) {
     .hp-hero { min-height: min(calc(100vh - 67px), 760px); }
@@ -444,8 +445,8 @@ title: Home
     }
     .hp-themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hp-theme { padding: 14px; font-size: 1rem; gap: 10px; }
-    .hp-news-grid { grid-template-columns: 1fr; }
-    .hp-news-grid li:nth-child(3) { display: block; }
+    .hp-story { grid-template-columns: 1fr; padding: 20px 0; }
+    .hp-story time { padding-top: 0; }
     .hp-btn { flex: 1; justify-content: center; }
     .hp-vid-toggle { top: 16px; bottom: auto; }
   }
@@ -456,8 +457,8 @@ title: Home
     .hp-strip-set[aria-hidden="true"], .hp-strip-toggle { display: none; }
     .hp-mosaic img { transition: none; }
     .hp-mosaic li:hover img { transform: none; }
-    .hp-theme, .hp-story, .hp-story-img img, .hp-btn { transition: none; }
-    .hp-theme:hover, .hp-story:hover { transform: none; }
+    .hp-theme, .hp-story h3, .hp-btn { transition: none; }
+    .hp-theme:hover { transform: none; }
   }
 </style>
 
@@ -595,23 +596,42 @@ title: Home
         <a class="hp-more" href="{{ '/news' | relative_url }}">All news {{ arrow }}</a>
       </div>
 
-      <ul class="hp-news-grid">
+      <ol class="hp-news-list">
         {%- for post in site.posts limit: 3 -%}
           {%- if post.link and post.link != "none" -%}{%- assign link = post.link -%}{%- else -%}{%- assign link = post.url | relative_url -%}{%- endif -%}
           <li>
             <a class="hp-story" href="{{ link }}">
-              <span class="hp-story-img">
-                <img src="{{ '/assets/img/newspics/' | append: post.pid | append: '.webp' | relative_url }}" alt="" loading="lazy">
-              </span>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
               <span class="hp-story-body">
-                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
                 <h3>{{ post.titleForBox | default: post.title }}</h3>
                 {% if post.brief %}<p>{{ post.brief | strip_html }}</p>{% endif %}
               </span>
             </a>
           </li>
         {%- endfor -%}
-      </ul>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Where we sit ===== -->
+  <section class="hp-school" aria-labelledby="hp-school-title">
+    <div class="hp-wrap hp-school-grid">
+      <h2 class="hp-h2" id="hp-school-title">Where we <span>sit</span></h2>
+      <div>
+        <p>
+          PathogenSeq is part of the Faculty of Infectious and Tropical Diseases at the London School
+          of Hygiene &amp; Tropical Medicine. The Faculty is home to the School's laboratory-based
+          research, alongside clinical and epidemiological work on infectious and tropical diseases.
+        </p>
+        <p>
+          LSHTM is a specialist postgraduate university for public and global health, founded in 1899
+          and based in Bloomsbury, London.
+        </p>
+        <div class="hp-school-links">
+          <a class="hp-more" href="https://www.lshtm.ac.uk/research/faculties/itd">About the Faculty {{ arrow }}</a>
+          <a class="hp-more" href="https://www.lshtm.ac.uk/aboutus/introducing">About LSHTM {{ arrow }}</a>
+        </div>
+      </div>
     </div>
   </section>
 </div>
