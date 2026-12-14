@@ -531,7 +531,7 @@ title: Home
     </div>
   </section>
 
-  <!-- ===== Photo carousel (rendered twice so it loops seamlessly) ===== -->
+  <!-- ===== Photo carousel (rendered twice so it loops seamlessly, shuffled on each visit) ===== -->
   {%- assign photos = site.static_files | where_exp: "f", "f.path contains '/img/homepage/'" -%}
   {%- capture strip -%}
     {%- for f in photos -%}
@@ -556,7 +556,7 @@ title: Home
   </section>
   {%- endif %}
 
-  <!-- ===== Out in the field — first 5 images in any folder ending in "field" (e.g. /assets/img/field/), in name order ===== -->
+  <!-- ===== Out in the field — random 5 images from any folder ending in "field" (e.g. /assets/img/field/) ===== -->
   {%- assign field_all = site.static_files | sort: "path" -%}
   {%- assign field = "" | split: "" -%}
   {%- for f in field_all -%}
@@ -579,11 +579,12 @@ title: Home
       </div>
 
       {%- assign n = field.size | at_most: 5 -%}
-      <ul class="hp-mosaic count-{{ n }}">
+      <ul class="hp-mosaic count-{{ n }}" id="hp-mosaic">
         {%- for f in field limit: 5 -%}
           <li><img src="{{ f.path | relative_url }}" alt="" loading="lazy" decoding="async"></li>
         {%- endfor -%}
       </ul>
+      <script type="application/json" id="hp-field-photos">[{%- for f in field -%}{{ f.path | relative_url | jsonify }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
     </div>
   </section>
   {%- endif %}
@@ -657,13 +658,25 @@ title: Home
     btn.addEventListener('click', function () { setPaused(!video.paused); });
   })();
 
-  // Photo carousel: same slow speed however many photos there are, plus a pause button
+  // Photo carousel: shuffled on each visit, same slow speed however many photos there are, plus a pause button
   (function () {
     var strip = document.querySelector('.hp-strip');
     if (!strip) return;
     var track = strip.querySelector('.hp-strip-track');
     var btn = strip.querySelector('.hp-strip-toggle');
     var PX_PER_SECOND = 100;   // lower = slower
+
+    // Shuffle the photos, keeping both copies in the same order so the loop is seamless
+    var sets = track.querySelectorAll('.hp-strip-set');
+    var order = Array.prototype.map.call(sets[0].children, function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    Array.prototype.forEach.call(sets, function (set) {
+      var imgs = Array.prototype.slice.call(set.children);
+      order.forEach(function (k) { set.appendChild(imgs[k]); });
+    });
 
     function setSpeed() {
       var distance = track.scrollWidth / 2;
@@ -677,5 +690,20 @@ title: Home
       var paused = strip.classList.toggle('is-paused');
       btn.setAttribute('aria-label', paused ? 'Play photo carousel' : 'Pause photo carousel');
     });
+  })();
+
+  // Out in the field: show a random 5 of all field photos on each visit
+  (function () {
+    var list = document.getElementById('hp-mosaic');
+    var data = document.getElementById('hp-field-photos');
+    if (!list || !data) return;
+    var photos = JSON.parse(data.textContent);
+    var imgs = list.querySelectorAll('img');
+    if (photos.length <= imgs.length) return;
+    for (var i = photos.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = photos[i]; photos[i] = photos[j]; photos[j] = t;
+    }
+    Array.prototype.forEach.call(imgs, function (img, k) { img.src = photos[k]; });
   })();
 </script>

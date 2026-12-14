@@ -1,7 +1,7 @@
 ---
 layout: post
 pid: tbprofUpdate
-hidden: true
+hidden: false
 titleForBox: New TB-Profiler version published in Genome Medicine
 author: jthorpe
 link: https://link.springer.com/article/10.1186/s13073-026-01767-y
